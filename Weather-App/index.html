@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyPulse Weather | Dynamic Weather Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand-logo" id="brand-logo">
+                <i class="fa-solid fa-cloud-sun logo-icon"></i>
+                <span class="logo-text">Sky<span class="highlight">Pulse</span> Weather</span>
+            </a>
+            
+            <div class="nav-actions">
+                <span class="api-badge"><i class="fa-solid fa-bolt"></i> Live AJAX API</span>
+                <button type="button" class="unit-toggle-btn" id="unit-toggle" title="Toggle °C / °F">
+                    <span id="unit-label">°C</span>
+                </button>
+                <button type="button" class="btn-icon" id="btn-about" title="About Project">
+                    <i class="fa-solid fa-circle-info"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Search Section -->
+    <section class="hero-search">
+        <div class="hero-container">
+            <div class="hero-badge">
+                <i class="fa-solid fa-graduation-cap"></i> College Web Development Project (AJAX & API Integration)
+            </div>
+            <h1 class="hero-title">Real-Time Global Weather Dashboard</h1>
+            <p class="hero-subtitle">Search any city to fetch live atmospheric metrics asynchronously using **JavaScript Fetch API** and **OpenWeather API** without refreshing the webpage.</p>
+
+            <!-- Search Component -->
+            <div class="search-box-wrapper">
+                <div class="search-box">
+                    <i class="fa-solid fa-location-dot search-icon"></i>
+                    <input 
+                        type="text" 
+                        id="city-input" 
+                        placeholder="Enter city name... (e.g., London, Tokyo, New York, Mumbai)"
+                        autocomplete="off"
+                    >
+                    <button type="button" id="clear-btn" class="clear-btn hidden" title="Clear input">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <button type="button" id="search-btn" class="btn btn-primary search-btn">
+                        <span>Search</span>
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+
+                <!-- Quick City Selection Chips -->
+                <div class="quick-cities">
+                    <span class="quick-label"><i class="fa-solid fa-compass"></i> Popular Cities:</span>
+                    <button class="city-chip" data-city="London">London</button>
+                    <button class="city-chip" data-city="New York">New York</button>
+                    <button class="city-chip" data-city="Tokyo">Tokyo</button>
+                    <button class="city-chip" data-city="Paris">Paris</button>
+                    <button class="city-chip" data-city="Sydney">Sydney</button>
+                    <button class="city-chip" data-city="Mumbai">Mumbai</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Weather Dashboard Section -->
+    <main class="main-content">
+        <!-- Status Container (Loading Spinner & Error Messages) -->
+        <div id="status-container" class="status-container"></div>
+
+        <!-- Weather Display Dashboard Container -->
+        <div id="weather-dashboard" class="weather-dashboard">
+            <!-- Weather content injected dynamically via script.js -->
+        </div>
+    </main>
+
+    <!-- About Project Modal (College Assignment Information) -->
+    <div id="about-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-container">
+            <button class="modal-close" id="about-close" aria-label="Close Modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="about-content">
+                <div class="about-header">
+                    <i class="fa-solid fa-network-wired about-icon"></i>
+                    <h2>AJAX & API Integration Assignment</h2>
+                    <p class="about-tagline">Web Development & Asynchronous Data Fetching</p>
+                </div>
+                
+                <div class="about-grid">
+                    <div class="about-card">
+                        <h3><i class="fa-solid fa-diagram-project"></i> Dynamic AJAX Flow</h3>
+                        <ol class="flow-list">
+                            <li>User inputs city name into search bar.</li>
+                            <li>JavaScript intercepts event and calls <code>fetch()</code> API.</li>
+                            <li>Asynchronous GET request sent to OpenWeather REST API.</li>
+                            <li>JSON response payload received and parsed.</li>
+                            <li>DOM elements updated dynamically without page reload.</li>
+                        </ol>
+                    </div>
+
+                    <div class="about-card">
+                        <h3><i class="fa-solid fa-layer-group"></i> Key Tech Stack</h3>
+                        <ul class="tech-list">
+                            <li><i class="fa-brands fa-html5"></i> <strong>HTML5</strong> - Semantic layout</li>
+                            <li><i class="fa-brands fa-css3-alt"></i> <strong>CSS3</strong> - Glassmorphism & Responsive Grid</li>
+                            <li><i class="fa-brands fa-js"></i> <strong>Vanilla JS</strong> - Fetch API & Async/Await</li>
+                            <li><i class="fa-solid fa-cloud-sun-rain"></i> <strong>OpenWeather API</strong> - Live Data Source</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="about-footer">
+                    <p>Designed cleanly with pure Vanilla JavaScript (No React, Vue, or heavy frameworks).</p>
+                    <button class="btn btn-primary" id="about-ok-btn">Understood!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <i class="fa-solid fa-cloud-sun"></i> Sky<span>Pulse</span> Weather
+            </div>
+            <p class="footer-text">Built for College AJAX & API Integration Assignment. Powered by OpenWeather API.</p>
+            <p class="copyright">&copy; 2026 SkyPulse Weather. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
